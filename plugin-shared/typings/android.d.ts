@@ -1,6 +1,6 @@
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export namespace AndroidSharedUtils {
                 export namespace Companion {
                     function generateCodeChallenge(str: string): string;

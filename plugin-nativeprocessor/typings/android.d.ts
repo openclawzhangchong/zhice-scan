@@ -4,9 +4,9 @@
 
 /// <reference path="android-declarations.d.ts"/>
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export abstract class AbstractBiMap<K, V> extends cn.jiuyeke.zhicescan.MutableBiMap<any, any> {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.AbstractBiMap<any, any>>;
                 public getKeys(): java.util.Set<any>;
@@ -120,9 +120,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class AutoScanHandler extends java.lang.Object {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.AutoScanHandler>;
                 public clearAll(): void;
@@ -161,9 +161,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class BiMap<K, V> extends java.lang.Object {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.BiMap<any, any>>;
                 /**
@@ -288,9 +288,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class CropView extends globalAndroid.view.View {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.CropView>;
                 public setAnimationDuration(a: number): void;
@@ -340,9 +340,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class CustomImageAnalysisCallback extends java.lang.Object {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.CustomImageAnalysisCallback>;
                 public setDetectQRCode(a: boolean): void;
@@ -600,9 +600,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class HashBiMap<K, V> extends cn.jiuyeke.zhicescan.AbstractBiMap<any, any> {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.HashBiMap<any, any>>;
                 public getValues(): java.util.Set<any>;
@@ -621,9 +621,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class MaxSizeHashMap<K, V> extends java.util.LinkedHashMap<any, any> {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.MaxSizeHashMap<any, any>>;
                 public getKeys(): java.util.Set<any>;
@@ -669,9 +669,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class MutableBiMap<K, V> extends java.lang.Object {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.MutableBiMap<any, any>>;
                 /**
@@ -880,9 +880,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class YuvByteBuffer extends java.lang.Object {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.YuvByteBuffer>;
                 public getType(): number;
@@ -913,9 +913,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class YuvToRgbConverter extends java.lang.Object {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.YuvToRgbConverter>;
                 public destroy(): void;
@@ -926,9 +926,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export class YuvType extends java.lang.Object implements java.lang.annotation.Annotation {
                 public static class: java.lang.Class<cn.jiuyeke.zhicescan.YuvType>;
                 /**
@@ -945,9 +945,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export namespace utils {
                 export class FileUtils extends java.lang.Object {
                     public static class: java.lang.Class<cn.jiuyeke.zhicescan.utils.FileUtils>;
@@ -964,9 +964,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export namespace utils {
                 export class FunctionCallback extends java.lang.Object {
                     public static class: java.lang.Class<cn.jiuyeke.zhicescan.utils.FunctionCallback>;
@@ -982,9 +982,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export namespace utils {
                 export class ImageUtil extends java.lang.Object {
                     public static class: java.lang.Class<cn.jiuyeke.zhicescan.utils.ImageUtil>;
@@ -1065,9 +1065,9 @@ declare namespace com {
     }
 }
 
-declare namespace com {
-    export namespace akylas {
-        export namespace documentscanner {
+declare namespace cn {
+    export namespace jiuyeke {
+        export namespace zhicescan {
             export namespace utils {
                 export class PDFUtils extends java.lang.Object {
                     public static class: java.lang.Class<cn.jiuyeke.zhicescan.utils.PDFUtils>;
