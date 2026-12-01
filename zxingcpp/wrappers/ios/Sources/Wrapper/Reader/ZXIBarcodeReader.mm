@@ -17,10 +17,10 @@ NSString *stringToNSString(const std::string &text) {
     return [[NSString alloc]initWithBytes:text.data() length:text.size() encoding:NSUTF8StringEncoding];
 }
 
-ZXIGTIN *getGTIN(const Result &result) {
+ZXIGTIN *getGTIN(const Barcode &barcode) {
     try {
-        auto country = GTIN::LookupCountryIdentifier(result.text(TextMode::Plain), result.format());
-        auto addOn = GTIN::EanAddOn(result);
+        auto country = GTIN::LookupCountryIdentifier(barcode.text(TextMode::Plain), barcode.format());
+        auto addOn = GTIN::EanAddOn(barcode);
         return country.empty()
             ? nullptr
             : [[ZXIGTIN alloc]initWithCountry:stringToNSString(country)
@@ -145,6 +145,9 @@ ZXIGTIN *getGTIN(const Result &result) {
         return zxiResults;
     } catch(std::exception &e) {
         SetNSError(error, ZXIReaderError, e.what());
+        return nil;
+    } catch (...) {
+        SetNSError(error, ZXIReaderError, "An unknown error occurred");
         return nil;
     }
 }

@@ -247,16 +247,8 @@ std::optional<DocumentOCR::OCRResult> DocumentOCR::detectTextImpl(const Mat &ima
     std::optional<tesseract::ETEXT_DESC> monitor;
     int16_t lastProgress = 0;
     if (progressLambda != std::nullopt) {
-        auto progressCallback = [&] (tesseract::ETEXT_DESC* monitor, int left, int right, int top, int bottom) -> bool {
-            int16_t progress = monitor->progress;
-            if (progress > lastProgress) {
-                progressLambda.value()(boundRectDone + progress/boundRectsCount);
-                lastProgress = progress;
-            }
-            return true;
-        };
+        // 兼容不同 Tesseract 版本的 PROGRESS_FUNC2 签名：改为按文本块汇报进度
         monitor = tesseract::ETEXT_DESC();
-        monitor->progress_callback2 = progressCallback;
     }
     for (int i = 0; i < boundRectsCount; i++)
     {
@@ -371,6 +363,9 @@ std::optional<DocumentOCR::OCRResult> DocumentOCR::detectTextImpl(const Mat &ima
             lastBoundRect = boundRects[i];
         }
         boundRectDone++;
+        if (progressLambda != std::nullopt && boundRectsCount > 0) {
+            progressLambda.value()((boundRectDone * 100) / boundRectsCount);
+        }
     }
     api->End();
     delete api;

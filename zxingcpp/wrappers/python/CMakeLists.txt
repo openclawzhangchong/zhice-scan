@@ -1,21 +1,27 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.18)
 project(ZXingPython)
 
 # check if we are called from the top-level ZXing project
 get_directory_property(hasParent PARENT_DIRECTORY)
 if (NOT hasParent)
-    # Build with C++20 by default (which enables position independent DataMatrix detection).
-    set(CMAKE_CXX_STANDARD 20)
-    set(CMAKE_CXX_EXTENSIONS OFF)
-    # Allow the fallback to earlier versions if the compiler does not support it.
-    set(CMAKE_CXX_STANDARD_REQUIRED OFF)
+    # TODO: replace with symlinks once https://github.com/scikit-build/scikit-build-core/issues/801 is resolved
+    message(STATUS "Copying files from parent folder needed for sdist")
+    foreach(NAME zxing.cmake LICENSE)
+        if (NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${NAME}")
+            execute_process(COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${CMAKE_CURRENT_SOURCE_DIR}/../../${NAME}"
+                    "${CMAKE_CURRENT_SOURCE_DIR}/${NAME}"
+                )
+        endif()
+    endforeach()
+
+    set(CMAKE_CXX_STANDARD 20) # required here for the module itself
 
     option (BUILD_SHARED_LIBS "Link python module to shared lib" OFF)
     option (ZXING_READERS "Build with reader support (decoders)" ON)
     set    (ZXING_WRITERS "NEW" CACHE STRING "Build with old and/or new writer (encoder) backend (OFF/ON/OLD/NEW)")
     set    (ZXING_DEPENDENCIES "AUTO" CACHE STRING "Fetch from github or use locally installed (AUTO/GITHUB/LOCAL)")
     option (ZXING_EXPERIMENTAL_API "Build with experimental API" ON)
-    option (ZXING_USE_BUNDLED_ZINT "Use the bundled libzint for barcode creation/generation" ON)
 
     set(CORE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/core)
     if(IS_SYMLINK ${CORE_PATH})
@@ -32,21 +38,56 @@ if (NOT hasParent)
     endif()
 endif()
 
-find_package(Python3 COMPONENTS Interpreter Development.Module REQUIRED) # see https://github.com/pybind/pybind11/issues/4785
-zxing_add_package(pybind11 pybind11 https://github.com/pybind/pybind11.git v2.11.1)
+# Try to import all Python components potentially needed by nanobind
+find_package(Python 3.10
+    REQUIRED COMPONENTS Interpreter Development.Module
+    OPTIONAL_COMPONENTS Development.SABIModule)
+zxing_add_package(nanobind nanobind https://github.com/wjakob/nanobind.git v2.11.0)
 
-# build the python module
-pybind11_add_module(zxingcpp zxing.cpp)
+nanobind_add_module(zxingcpp STABLE_ABI FREE_THREADED zxing.cpp)
 target_link_libraries(zxingcpp PRIVATE ZXing::ZXing)
 
+# Copy ZXing.dll alongside zxingcpp.pyd to solve ImportError during stub generation
+if (WIN32 AND BUILD_SHARED_LIBS)
+    add_custom_command(TARGET zxingcpp POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_FILE:ZXing::ZXing>
+                $<TARGET_FILE_DIR:zxingcpp>
+        VERBATIM
+    )
+endif()
+
+nanobind_add_stub(
+    zxingcpp_stub
+    MODULE zxingcpp
+    OUTPUT zxingcpp.pyi
+    PYTHON_PATH $<TARGET_FILE_DIR:zxingcpp>
+    DEPENDS zxingcpp
+)
+
 if (ZXING_READERS AND ZXING_WRITERS)
-    add_test(NAME PythonTest COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test.py -v)
+    add_test(NAME PythonTest COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test.py -v)
     set_property(TEST PythonTest PROPERTY ENVIRONMENT PYTHONPATH=$<TARGET_FILE_DIR:zxingcpp>)
 endif()
 
+# Default package install directory ("zxingcpp"), enables 'import zxingcpp'
+if (NOT DEFINED ZXING_PYTHON_INSTALL_LIBDIR)
+    set(ZXING_PYTHON_INSTALL_LIBDIR "zxingcpp")
+endif()
+
+# Create py.typed marker file for type checking
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/py.typed" "")
+
 install(TARGETS zxingcpp
     COMPONENT python
-    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+    LIBRARY DESTINATION "${ZXING_PYTHON_INSTALL_LIBDIR}")
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/init.py
+    COMPONENT python
+    RENAME __init__.py
+    DESTINATION "${ZXING_PYTHON_INSTALL_LIBDIR}")
+install(FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/zxingcpp.pyi
+        ${CMAKE_CURRENT_BINARY_DIR}/py.typed
+    COMPONENT python
+    DESTINATION "${ZXING_PYTHON_INSTALL_LIBDIR}")
 
