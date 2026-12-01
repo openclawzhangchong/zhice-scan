@@ -50,7 +50,7 @@ jobs:
         uses: nttld/setup-ndk@v1
         id: ndk
         with:
-          ndk-version: 27.3.13750724
+          ndk-version: r27c
           add-to-path: false
 
       - name: 安装 Node 与 Yarn
