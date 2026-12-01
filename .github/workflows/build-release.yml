@@ -78,7 +78,10 @@ jobs:
       - name: 构建原生库（OpenCV + Tesseract）
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
-        run: bash scripts/native-libs/build.sh 4.13.0 5.5.1 android
+        run: |
+          bash scripts/native-libs/build.sh 4.13.0 5.5.1 android
+          tar -xzf build/native-libs/out/native-libs-android-opencv4.13.0-tesseract5.5.1.tar.gz -C .
+          ls -ld opencv/android tesseract/android
 
       - name: 写入签名 keystore
         env:
