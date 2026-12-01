@@ -1,0 +1,20 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+      android:shortcutId="camera"
+      android:icon="@mipmap/shortcut_camera"
+      android:shortcutShortLabel="@string/camera">
+      <intent
+        android:action="cn.jiuyeke.zhicescan.OPEN_CAMERA"
+        android:targetClass="cn.jiuyeke.zhicescan.MainActivity" 
+        android:targetPackage="cn.jiuyeke.zhicescan" />
+    </shortcut>
+    <shortcut
+      android:shortcutId="ocr"
+      android:icon="@mipmap/shortcut_ocr"
+      android:shortcutShortLabel="@string/ocr_copy_text">
+      <intent
+        android:action="cn.jiuyeke.zhicescan.OCR_CAMERA_CLIPBOARD"
+        android:targetClass="cn.jiuyeke.zhicescan.MainActivity" 
+        android:targetPackage="cn.jiuyeke.zhicescan" />
+    </shortcut>
+  </shortcuts>

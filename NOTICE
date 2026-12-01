@@ -1,0 +1,14 @@
+智策扫描（Zhice Scan）
+作者：智策ai张翀
+仓库：https://github.com/openclawzhangchong/zhice-scan
+
+本软件基于 OSS Document Scanner（https://github.com/ossappscollective/OSS-DocumentScanner）
+进行品牌替换与二次开发，并移除 Cardwallet、崩溃上报、捐赠/内购等功能。
+上游版权与 MIT 许可声明见仓库根目录 LICENSE 文件。
+
+本轮改动包括：
+- 应用名称、图标、包名、署名改为智策扫描品牌
+- 中文 OCR 由 Tesseract 替换为 RapidOCR（PP-OCRv4 / ONNX Runtime，Apache-2.0）
+- 构建与发布流程改为本项目自有 GitHub Actions
+
+第三方组件许可见 app/android/licenses.json 与 ThirdPartySoftwareBottomSheet 中列出的内容。

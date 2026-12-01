@@ -1,0 +1,9 @@
+# same page as `documents`, to run with the device in dark mode (scripts/capture.mjs switches it)
+appId: cn.jiuyeke.zhicescan
+env:
+  APP_ID: cn.jiuyeke.zhicescan
+  READY: Lisbon trip.*
+---
+- runFlow: lib/start.yaml
+- takeScreenshot: dark
+- takeScreenshot: _end

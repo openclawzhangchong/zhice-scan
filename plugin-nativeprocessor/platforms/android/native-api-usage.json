@@ -1,0 +1,22 @@
+{
+    "uses": [
+        "cn.jiuyeke.zhicescan:CropView",
+        "cn.jiuyeke.zhicescan:CustomImageAnalysisCallback",
+        "cn.jiuyeke.zhicescan:CustomImageAnalysisCallback.OnQRCode",
+        "cn.jiuyeke.zhicescan:CustomImageAnalysisCallback.FunctionCallbackProgress",
+        "cn.jiuyeke.zhicescan:CustomImageAnalysisCallback.Companion",
+        "cn.jiuyeke.zhicescan:AutoScanHandler",
+        "cn.jiuyeke.zhicescan:AutoScanHandler.OnAutoScan",
+        "cn.jiuyeke.zhicescan:ImagePicker",
+        "cn.jiuyeke.zhicescan:ImagePicker.Companion",
+        "cn.jiuyeke.zhicescan:ImagePicker.OnResult",
+        "cn.jiuyeke.zhicescan.utils:ImageUtil",
+        "cn.jiuyeke.zhicescan.utils:ImageUtil.Companion",
+        "cn.jiuyeke.zhicescan.utils:FileUtils",
+        "cn.jiuyeke.zhicescan.utils:FileUtils.Companion",
+        "cn.jiuyeke.zhicescan.utils:PDFUtils",
+        "cn.jiuyeke.zhicescan.utils:PDFUtils.PDFPrintDocumentAdapter",
+        "cn.jiuyeke.zhicescan.utils:FunctionCallback",
+        "cn.jiuyeke.zhicescan.utils:PDFUtils.Companion"
+    ]
+}

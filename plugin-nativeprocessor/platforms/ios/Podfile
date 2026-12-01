@@ -1,0 +1,3 @@
+if false
+    pod 'zxing-cpp/CoreZint', :path => '../../../zxingcpp'
+end

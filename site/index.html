@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智策扫描 — 把手机变成扫描仪</title>
+  <meta name="description" content="智策扫描：本地优先的安卓文档扫描与离线 OCR 应用。自动边缘检测、透视校正、多页 PDF，作者智策ai张翀。" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <style>
+    :root { --blue:#1565C0; --deep:#0D47A1; --ink:#1b2430; --muted:#64748b; --bg:#f6f9ff; --card:#fff; --line:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); line-height:1.7; }
+    a { color:inherit; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:68px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:19px; }
+    .brand img { width:40px; height:40px; border-radius:10px; }
+    .nav a { text-decoration:none; color:var(--muted); font-size:14px; margin-left:22px; }
+    .nav a:hover { color:var(--blue); }
+    .hero { padding:72px 0 48px; text-align:center; }
+    .hero h1 { font-size:44px; margin:18px 0 8px; letter-spacing:-1px; }
+    .hero h1 span { color:var(--blue); }
+    .hero p.sub { font-size:18px; color:var(--muted); margin:0 auto 30px; max-width:640px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--blue); color:#fff; text-decoration:none; padding:14px 30px; border-radius:12px; font-weight:700; font-size:16px; box-shadow:0 10px 24px rgba(21,101,192,.24); }
+    .btn:hover { background:var(--deep); }
+    .btn.ghost { background:#fff; color:var(--blue); border:1px solid var(--line); box-shadow:none; }
+    .meta { margin-top:16px; color:var(--muted); font-size:13px; }
+    .section { padding:46px 0; }
+    .section h2 { font-size:26px; margin:0 0 24px; text-align:center; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+    .card .ic { width:38px; height:38px; border-radius:10px; background:#e8f1ff; color:var(--blue); display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:12px; }
+    .card h3 { margin:0 0 6px; font-size:17px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .showcase { display:grid; grid-template-columns:1fr 300px; gap:28px; align-items:center; }
+    .mock { background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px; box-shadow:0 12px 30px rgba(15,23,42,.07); }
+    .mock svg { width:100%; height:auto; display:block; }
+    .qr { text-align:center; background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .qr img { width:180px; height:180px; }
+    .qr p { font-size:13px; color:var(--muted); margin:10px 0 0; }
+    .steps { counter-reset:s; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+    .step { counter-increment:s; background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; position:relative; }
+    .step::before { content:counter(s); position:absolute; top:-12px; left:18px; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; font-size:13px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+    .step b { display:block; margin-bottom:4px; }
+    .step span { color:var(--muted); font-size:13px; }
+    footer { background:#0f172a; color:#cbd5e1; padding:34px 0 26px; margin-top:40px; }
+    footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:18px; }
+    footer a { color:#93c5fd; text-decoration:none; }
+    .small { font-size:13px; }
+    @media (max-width:760px){ .hero h1{font-size:32px} .showcase{grid-template-columns:1fr} .nav a{display:none} }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="assets/logo.svg" alt="智策扫描 Logo" />智策扫描</div>
+    <nav>
+      <a href="#features">功能</a><a href="#how">使用</a><a href="privacy.html">隐私政策</a><a href="https://github.com/openclawzhangchong/zhice-scan">源码</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <img src="assets/logo.svg" alt="智策扫描" width="96" height="96" />
+    <h1>把手机变成<span>随身扫描仪</span></h1>
+    <p class="sub">拍照自动识别边缘、矫正透视、去除阴影，一键生成清晰 PDF。中文 OCR 完全离线运行，文档不离开你的手机。</p>
+    <a class="btn" href="https://github.com/openclawzhangchong/zhice-scan/releases/latest">下载 APK（最新版）</a>
+    <a class="btn ghost" href="privacy.html" style="margin-left:10px">隐私政策</a>
+    <div class="meta">Android 10+ · 免费 · 无广告 · 无账号 · 作者：智策ai张翀</div>
+  </section>
+
+  <section class="section" id="features">
+    <h2>核心功能</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">▣</div><h3>自动边缘检测</h3><p>Canny + 轮廓识别自动定位纸张四角，支持手动拖拽微调与透视矫正。</p></div>
+      <div class="card"><div class="ic">◐</div><h3>去阴影与增强</h3><p>自适应二值化、CLAHE 增强与彩色保留，红章、签名和彩照不丢失。</p></div>
+      <div class="card"><div class="ic">文</div><h3>离线中文 OCR</h3><p>RapidOCR（PP-OCRv4 + ONNX Runtime）端侧识别，中文无需联网，不上传服务器。</p></div>
+      <div class="card"><div class="ic">▤</div><h3>多页 PDF</h3><p>连续拍照、页面重排、旋转与删除，导出 A4 比例 PDF 或图片。</p></div>
+      <div class="card"><div class="ic">◇</div><h3>可选 WebDAV</h3><p>需要多设备同步时，可自行填写 WebDAV 地址；不填则完全本地存储。</p></div>
+      <div class="card"><div class="ic">✓</div><h3>无广告无水印</h3><p>没有账号体系、没有会员墙、没有崩溃上报，也不嵌入任何统计 SDK。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>界面预览</h2>
+    <div class="showcase">
+      <div class="mock">
+        <svg viewBox="0 0 620 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="应用界面示意图">
+          <rect width="620" height="360" rx="16" fill="#f1f5f9"/>
+          <rect x="20" y="20" width="180" height="320" rx="14" fill="#0f172a"/>
+          <rect x="30" y="34" width="160" height="290" rx="10" fill="#1565C0"/>
+          <rect x="44" y="52" width="132" height="150" rx="6" fill="#fff" opacity=".92"/>
+          <path d="M56 76h108M56 96h108M56 116h92M56 136h108M56 156h70" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="290" r="24" fill="#fff"/>
+          <rect x="224" y="20" width="376" height="320" rx="14" fill="#fff" stroke="#e2e8f0"/>
+          <rect x="248" y="46" width="150" height="14" rx="7" fill="#cbd5e1"/>
+          <rect x="248" y="82" width="328" height="170" rx="10" fill="#eef2ff"/>
+          <rect x="270" y="104" width="284" height="126" rx="8" fill="#fff" stroke="#bfdbfe"/>
+          <path d="M292 132h240M292 158h240M292 184h196M292 210h224" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>
+          <rect x="248" y="274" width="150" height="34" rx="9" fill="#1565C0"/>
+          <rect x="414" y="274" width="162" height="34" rx="9" fill="#e2e8f0"/>
+        </svg>
+        <p class="small" style="color:#64748b;margin:8px 4px 0">界面示意图（真机截图待替换）</p>
+      </div>
+      <div class="qr">
+        <img src="assets/download-qr.svg" alt="下载二维码" />
+        <p>手机扫码打开下载页<br />或点击上方下载按钮</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>三步完成扫描</h2>
+    <div class="steps">
+      <div class="step"><b>拍照或从相册导入</b><span>对准纸质文件，App 实时提示边框。</span></div>
+      <div class="step"><b>确认裁剪与增强</b><span>自动矫正后可拖动四角，选择黑白/彩色模式。</span></div>
+      <div class="step"><b>识别与导出</b><span>离线 OCR 提取文字，导出 PDF、图片或文本。</span></div>
+      <div class="step"><b>按需同步</b><span>填写自己的 WebDAV 即可跨设备同步。</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff">智策扫描</strong><br />
+      <span class="small">作者：智策ai张翀 · 本地优先，不偷跑流量</span>
+    </div>
+    <div class="small">
+      <a href="https://github.com/openclawzhangchong/zhice-scan/releases/latest">下载</a> ·
+      <a href="https://github.com/openclawzhangchong/zhice-scan">源码</a> ·
+      <a href="https://github.com/openclawzhangchong/zhice-scan/blob/main/LICENSE">开源许可</a> ·
+      <a href="privacy.html">隐私政策</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
