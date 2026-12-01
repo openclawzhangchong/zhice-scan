@@ -78,6 +78,7 @@ jobs:
       - name: 构建原生库（OpenCV + Tesseract）
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+          NATIVE_LIBS_ANDROID_ABIS: arm64-v8a armeabi-v7a x86 x86_64
         run: |
           bash scripts/native-libs/build.sh 4.13.0 5.5.1 android
           tar -xzf build/native-libs/out/native-libs-android-opencv4.13.0-tesseract5.5.1.tar.gz -C .
